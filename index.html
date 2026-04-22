@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="UTM Builder y Validator local. Construye y diagnostica URLs con parámetros UTM consistentes. Cero uploads, cero tracking.">
+  <meta name="theme-color" content="#08080c">
+  <title>UTM Builder · Antonio Luis Pérez</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main" class="skip-link" data-i18n="skipLink">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <i class="fa-solid fa-link"></i>
+        </span>
+        <div class="brand-text">
+          <h1 class="brand-title">UTM Builder</h1>
+          <p class="brand-tag" data-i18n="tagline">Construye y valida UTMs consistentes, en local.</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a class="ghost-link" href="https://alpc-data-analyst.github.io/antonioluisperez.github.io/" target="_blank" rel="noopener">
+          <i class="fa-solid fa-user" aria-hidden="true"></i>
+          <span data-i18n="portfolio">Portfolio</span>
+        </a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn is-active" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="privacy-banner">
+    <div class="container privacy-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span data-i18n="privacy">Todo se ejecuta en tu navegador. Cero uploads, cero tracking.</span>
+    </div>
+  </div>
+
+  <main id="main" class="container main">
+    <nav class="tabs" role="tablist" aria-label="Secciones">
+      <button class="tab is-active" role="tab" aria-selected="true" aria-controls="panel-builder" id="tab-builder" data-tab="builder">
+        <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+        <span data-i18n="tabBuilder">Builder</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="panel-validator" id="tab-validator" data-tab="validator">
+        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+        <span data-i18n="tabValidator">Validator</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="panel-bulk" id="tab-bulk" data-tab="bulk">
+        <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+        <span data-i18n="tabBulk">Bulk</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="panel-recents" id="tab-recents" data-tab="recents">
+        <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+        <span data-i18n="tabRecents">Recientes</span>
+      </button>
+
+      <div class="tabs-spacer"></div>
+
+      <label class="strict-toggle" title="Modo estricto">
+        <input type="checkbox" id="strictToggle">
+        <span class="strict-track" aria-hidden="true"><span class="strict-thumb"></span></span>
+        <span class="strict-label" data-i18n="strict">Modo estricto</span>
+      </label>
+    </nav>
+
+    <!-- BUILDER -->
+    <section id="panel-builder" role="tabpanel" aria-labelledby="tab-builder" class="panel is-active">
+      <div class="grid two-col">
+        <div class="card">
+          <header class="card-head">
+            <h2 class="card-title" data-i18n="builderTitle">Builder</h2>
+            <p class="card-sub" data-i18n="builderSub">Formulario con plantillas por canal. Todo se actualiza en vivo.</p>
+          </header>
+
+          <form id="builderForm" class="stack" autocomplete="off" novalidate>
+            <div class="field">
+              <label for="tpl" data-i18n="fieldTemplate">Plantilla por canal</label>
+              <select id="tpl">
+                <option value="" data-i18n="tplNone">Sin plantilla</option>
+                <option value="email" data-i18n="tplEmail">Email</option>
+                <option value="google_ads" data-i18n="tplGoogleAds">Google Ads</option>
+                <option value="meta_ads" data-i18n="tplMetaAds">Meta Ads</option>
+                <option value="linkedin_ads" data-i18n="tplLinkedinAds">LinkedIn Ads</option>
+                <option value="organic_social" data-i18n="tplOrganicSocial">Organic Social</option>
+                <option value="influencer" data-i18n="tplInfluencer">Influencer / Partner</option>
+                <option value="qr_print" data-i18n="tplQrPrint">QR / Print</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="baseUrl" data-i18n="fieldBaseUrl">URL base</label>
+              <input type="url" id="baseUrl" placeholder="https://tusitio.com/landing" spellcheck="false" inputmode="url">
+              <p class="field-hint" data-i18n="hintBaseUrl">Sin parámetros. Los UTMs se añaden debajo.</p>
+            </div>
+
+            <div class="grid two-col gap-sm">
+              <div class="field">
+                <label for="utm_source" data-i18n="fieldSource">utm_source <span class="req">*</span></label>
+                <input type="text" id="utm_source" placeholder="newsletter" spellcheck="false">
+              </div>
+              <div class="field">
+                <label for="utm_medium" data-i18n="fieldMedium">utm_medium <span class="req">*</span></label>
+                <input type="text" id="utm_medium" placeholder="email" spellcheck="false">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="utm_campaign" data-i18n="fieldCampaign">utm_campaign <span class="req">*</span></label>
+              <input type="text" id="utm_campaign" placeholder="spring_sale_2026" spellcheck="false">
+            </div>
+
+            <div class="grid two-col gap-sm">
+              <div class="field">
+                <label for="utm_term" data-i18n="fieldTerm">utm_term</label>
+                <input type="text" id="utm_term" placeholder="hotel_malaga" spellcheck="false">
+              </div>
+              <div class="field">
+                <label for="utm_content" data-i18n="fieldContent">utm_content</label>
+                <input type="text" id="utm_content" placeholder="banner_top" spellcheck="false">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="utm_id" data-i18n="fieldId">utm_id</label>
+              <input type="text" id="utm_id" placeholder="camp_0425" spellcheck="false">
+            </div>
+
+            <div class="actions">
+              <button type="button" class="btn btn-primary" id="btnCopy">
+                <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                <span data-i18n="btnCopy">Copiar URL</span>
+              </button>
+              <button type="button" class="btn btn-ghost" id="btnClear">
+                <i class="fa-solid fa-eraser" aria-hidden="true"></i>
+                <span data-i18n="btnClear">Limpiar</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card preview-card">
+          <header class="card-head">
+            <h2 class="card-title" data-i18n="previewTitle">Preview</h2>
+            <p class="card-sub" data-i18n="previewSub">URL final en vivo, lista para copiar.</p>
+          </header>
+
+          <div class="preview-box" id="previewBox" aria-live="polite">
+            <code id="previewUrl" class="mono preview-url" data-i18n="previewEmpty">Rellena los campos para ver la URL</code>
+          </div>
+
+          <div class="preview-meta" id="previewMeta"></div>
+
+          <div class="hint-list">
+            <h3 class="hint-title" data-i18n="hintsTitle">Buenas prácticas</h3>
+            <ul class="hint-bullets">
+              <li data-i18n="hint1">Usa snake_case, sin espacios ni mayúsculas.</li>
+              <li data-i18n="hint2">Mantén los medium dentro del set estándar: email, cpc, social, organic, referral, display, affiliate, print.</li>
+              <li data-i18n="hint3">Sé consistente: el mismo source siempre con el mismo medium.</li>
+              <li data-i18n="hint4">utm_id ayuda a cruzar con tu plataforma de ads.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VALIDATOR -->
+    <section id="panel-validator" role="tabpanel" aria-labelledby="tab-validator" class="panel" hidden>
+      <div class="grid two-col">
+        <div class="card">
+          <header class="card-head">
+            <h2 class="card-title" data-i18n="validatorTitle">Validator</h2>
+            <p class="card-sub" data-i18n="validatorSub">Pega una URL y analízala al detalle.</p>
+          </header>
+
+          <div class="field">
+            <label for="urlToValidate" data-i18n="fieldUrlToValidate">URL a analizar</label>
+            <textarea id="urlToValidate" rows="5" placeholder="https://tusitio.com/landing?utm_source=newsletter&utm_medium=email&utm_campaign=spring_sale" spellcheck="false"></textarea>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="btnValidate">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <span data-i18n="btnValidate">Analizar</span>
+            </button>
+            <button type="button" class="btn btn-ghost" id="btnValidateClear">
+              <i class="fa-solid fa-eraser" aria-hidden="true"></i>
+              <span data-i18n="btnClear">Limpiar</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <header class="card-head">
+            <h2 class="card-title" data-i18n="resultsTitle">Resultados</h2>
+            <p class="card-sub" id="validationSummary" aria-live="polite" data-i18n="resultsEmpty">Aún no has analizado ninguna URL.</p>
+          </header>
+
+          <div class="table-wrap">
+            <table class="results-table" id="resultsTable">
+              <thead>
+                <tr>
+                  <th data-i18n="colParam">Parámetro</th>
+                  <th data-i18n="colValue">Valor</th>
+                  <th data-i18n="colStatus">Estado</th>
+                </tr>
+              </thead>
+              <tbody id="resultsBody">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BULK -->
+    <section id="panel-bulk" role="tabpanel" aria-labelledby="tab-bulk" class="panel" hidden>
+      <div class="card">
+        <header class="card-head">
+          <h2 class="card-title" data-i18n="bulkTitle">Bulk</h2>
+          <p class="card-sub" data-i18n="bulkSub">Pega un CSV con columnas source, medium, campaign, term, content. Usa la URL base del Builder.</p>
+        </header>
+
+        <div class="field">
+          <label for="bulkBaseUrl" data-i18n="fieldBaseUrl">URL base</label>
+          <input type="url" id="bulkBaseUrl" placeholder="https://tusitio.com/landing" spellcheck="false" inputmode="url">
+        </div>
+
+        <div class="field">
+          <label for="bulkCsv" data-i18n="bulkCsvLabel">CSV</label>
+          <textarea id="bulkCsv" rows="8" spellcheck="false" placeholder="source,medium,campaign,term,content
+newsletter,email,spring_2026,,banner_top
+google,cpc,brand_q2,hotel_malaga,ad_v1"></textarea>
+          <p class="field-hint" data-i18n="bulkCsvHint">Primera fila = cabecera. Se aceptan comas o punto y coma.</p>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="btnBulkRun">
+            <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+            <span data-i18n="bulkRun">Generar URLs</span>
+          </button>
+          <button type="button" class="btn btn-ghost" id="btnBulkCopyAll" disabled>
+            <i class="fa-regular fa-copy" aria-hidden="true"></i>
+            <span data-i18n="bulkCopyAll">Copiar todas</span>
+          </button>
+          <button type="button" class="btn btn-ghost" id="btnBulkDownload" disabled>
+            <i class="fa-solid fa-download" aria-hidden="true"></i>
+            <span data-i18n="bulkDownload">Descargar CSV</span>
+          </button>
+        </div>
+
+        <p class="card-sub mt-md" id="bulkSummary" aria-live="polite"></p>
+
+        <div class="table-wrap">
+          <table class="results-table" id="bulkTable" hidden>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th data-i18n="bulkColRow">Fila</th>
+                <th>URL</th>
+                <th data-i18n="colStatus">Estado</th>
+              </tr>
+            </thead>
+            <tbody id="bulkBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECENTES -->
+    <section id="panel-recents" role="tabpanel" aria-labelledby="tab-recents" class="panel" hidden>
+      <div class="card">
+        <header class="card-head">
+          <h2 class="card-title" data-i18n="recentsTitle">Recientes</h2>
+          <p class="card-sub" data-i18n="recentsSub">Las últimas 10 URLs que has generado, guardadas en tu navegador.</p>
+        </header>
+
+        <div class="actions">
+          <button type="button" class="btn btn-ghost" id="btnClearRecents">
+            <i class="fa-solid fa-trash" aria-hidden="true"></i>
+            <span data-i18n="recentsClear">Borrar todas</span>
+          </button>
+        </div>
+
+        <ul id="recentsList" class="recents-list" aria-live="polite"></ul>
+        <p class="card-sub" id="recentsEmpty" data-i18n="recentsEmpty">Aún no has generado ninguna URL.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-main">
+        <span data-i18n="footerBy">By</span>
+        <strong>Antonio Luis Pérez Carmona</strong>
+        <span class="sep">·</span>
+        <span data-i18n="footerRole">Data Analyst</span>
+      </p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://www.linkedin.com/in/antonio-luis-perez-carmona/" target="_blank" rel="noopener">
+          <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+          LinkedIn
+          <i class="fa-solid fa-arrow-up-right-from-square up-right" aria-hidden="true"></i>
+        </a>
+        <a href="https://buymeacoffee.com/alpc" target="_blank" rel="noopener">
+          <i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
+          <span data-i18n="footerCoffee">Buy me a coffee</span>
+          <i class="fa-solid fa-arrow-up-right-from-square up-right" aria-hidden="true"></i>
+        </a>
+      </nav>
+      <p class="footer-tag" data-i18n="footerTag">Turning complexity into clarity</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js" referrerpolicy="no-referrer"></script>
+  <script src="script.js"></script>
+</body>
+</html>
