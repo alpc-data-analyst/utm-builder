@@ -2,9 +2,9 @@
 
 Web tool local para construir y diagnosticar URLs con parámetros UTM consistentes. Vanilla HTML, CSS y JS. Cero uploads, cero tracking, cero backend.
 
-Por [Antonio Luis Pérez Carmona](https://alpc-data-analyst.github.io/antonioluisperez.github.io/), Data Analyst en Málaga.
+Por [Antonio Luis Pérez Carmona](https://antonioluisperez.com/), Analytics Engineer en Málaga.
 
-Segundo tool público tras [Blurr Tool](https://alpc-data-analyst.github.io/blurr-tool/).
+Segundo tool público tras [Blurr Tool](https://antonioluisperez.github.io/blurr-tool/).
 
 ## Qué hace
 
@@ -32,7 +32,7 @@ Segundo tool público tras [Blurr Tool](https://alpc-data-analyst.github.io/blur
 Clona el repo y abre `index.html` en cualquier navegador moderno. No hay servidor, no hay dependencias locales.
 
 ```
-git clone https://github.com/alpc-data-analyst/utm-builder.git
+git clone https://github.com/antonioluisperez/utm-builder.git
 cd utm-builder
 ```
 
@@ -60,7 +60,7 @@ python3 -m http.server 8080
 
 1. Push a `main`.
 2. Settings → Pages → Source = `Deploy from a branch`, Branch = `main`, folder = `/ (root)`.
-3. La URL queda tipo `https://alpc-data-analyst.github.io/utm-builder/`.
+3. La URL queda tipo `https://antonioluisperez.github.io/utm-builder/`.
 
 ## Privacidad
 
